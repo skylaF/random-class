@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机课堂工具</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 随机课堂工具</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="random-integer">🎲 随机整数</button>
+            <button class="tab-btn" data-tab="random-pick">👆 随机点名</button>
+            <button class="tab-btn" data-tab="seating">🪑 座位表</button>
+        </div>
+
+        <div class="tab-content active" id="random-integer">
+            <div class="card">
+                <h2>随机整数生成器</h2>
+                <p class="description">设置整数范围，生成随机整数</p>
+
+                <div class="input-group">
+                    <div class="input-item">
+                        <label for="minValue">最小值：</label>
+                        <input type="number" id="minValue" value="1" min="0">
+                    </div>
+                    <div class="input-item">
+                        <label for="maxValue">最大值：</label>
+                        <input type="number" id="maxValue" value="100" min="0">
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="primary-btn">生成随机数</button>
+
+                <div id="integerResult" class="result-display"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="random-pick">
+            <div class="card">
+                <h2>随机点名器</h2>
+                <p class="description">导入学生信息表，随机抽取一人</p>
+
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                    <div class="upload-hint">
+                        <span class="upload-icon">📁</span>
+                        <p>点击选择文件或拖拽文件到此处</p>
+                        <p class="upload-formats">支持 .csv, .xlsx, .xls 格式</p>
+                    </div>
+                </div>
+
+                <div id="fileInfo" class="file-info"></div>
+
+                <button id="pickBtn" class="primary-btn" disabled>🎲 随机点名</button>
+
+                <div id="pickResult" class="result-display"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="seating">
+            <div class="card">
+                <h2>座位表生成器</h2>
+                <p class="description">导入学生信息表，生成随机座位表</p>
+
+                <div class="upload-area" id="seatingUploadArea">
+                    <input type="file" id="seatingFileInput" accept=".csv,.xlsx,.xls" hidden>
+                    <div class="upload-hint">
+                        <span class="upload-icon">📁</span>
+                        <p>点击选择文件或拖拽文件到此处</p>
+                        <p class="upload-formats">支持 .csv, .xlsx, .xls 格式</p>
+                    </div>
+                </div>
+
+                <div id="seatingFileInfo" class="file-info"></div>
+
+                <div class="seating-settings" id="seatingSettings" style="display: none;">
+                    <div class="input-group">
+                        <div class="input-item">
+                            <label for="groupCount">组数：</label>
+                            <input type="number" id="groupCount" value="2" min="1" max="10">
+                        </div>
+                    </div>
+
+                    <div id="groupColumns" class="group-columns" style="display: none;">
+                        <p class="group-hint">请输入每组的列数（组之间会自动留出走道）：</p>
+                        <div class="group-inputs"></div>
+                    </div>
+
+                    <div class="gender-mode" id="genderMode" style="display: none;">
+                        <label class="mode-switch">
+                            <span class="mode-label">性别模式：</span>
+                            <span class="switch">
+                                <input type="checkbox" id="genderModeSwitch">
+                                <span class="slider"></span>
+                            </span>
+                            <span class="mode-value" id="genderModeValue">单一模式</span>
+                        </label>
+                        <div class="gender-hint" id="genderHint" style="display: none;">
+                            <span>💡 单一模式会自动按性别分组排列（需表格包含性别列）</span>
+                        </div>
+                    </div>
+
+                    <button id="generateSeatingBtn" class="primary-btn">生成座位表</button>
+                </div>
+
+                <div id="seatingResult" class="seating-container"></div>
+
+                <div class="export-buttons" id="exportButtons" style="display: none;">
+                    <button id="exportExcelBtn" class="export-btn">📊 导出Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="columnSelectModal">
+        <div class="modal-content">
+            <h3>选择数据列</h3>
+            <p>请选择用于点名/座位的列：</p>
+            <div id="columnList" class="column-list"></div>
+            <div class="modal-buttons">
+                <button id="confirmColumnBtn" class="primary-btn">确认</button>
+                <button id="cancelColumnBtn" class="secondary-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
